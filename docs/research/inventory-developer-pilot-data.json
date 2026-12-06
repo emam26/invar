@@ -1,0 +1,764 @@
+{
+  "platform": "Windows 11 Pro amd64 build 26300",
+  "participant_type": "coding agents",
+  "trials": [
+    {
+      "participant": "A",
+      "tool": "invar",
+      "position": 1,
+      "phases": {
+        "setup": {
+          "port": 18131,
+          "attempts": [
+            {
+              "command": [
+                "invar-windows-amd64.exe",
+                "run",
+                "inventory.yaml"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 5
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 1,
+                  "cases": 5
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 5
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 16.6768456,
+          "observed_diagnostics": {
+            "stale": [
+              "safety_stock (inventory.safety_stock): expected = 9, observed 4"
+            ],
+            "duplicate": [
+              "on_hand (inventory.on_hand): expected = 12, observed 24"
+            ]
+          }
+        },
+        "extend": {
+          "port": 18131,
+          "attempts": [
+            {
+              "command": [
+                "invar-windows-amd64.exe",
+                "run",
+                "inventory.yaml"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 6
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 1,
+                  "cases": 6
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 6
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 8.4743466,
+          "observed_diagnostics": {
+            "stale": [
+              "safety_stock (inventory.safety_stock): expected = 7, observed 4"
+            ],
+            "duplicate": [
+              "on_hand (inventory.on_hand): expected = 12, observed 24"
+            ]
+          }
+        },
+        "replay": {
+          "port": 18131,
+          "attempts": [
+            {
+              "command": [
+                "invar-windows-amd64.exe",
+                "replay",
+                ".invar/failure-983699597.json",
+                "--scenario",
+                "inventory.yaml"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 1
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 1
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 4.3928619,
+          "observed_diagnostics": {
+            "stale": [
+              "safety_stock (inventory.safety_stock): expected = 7, observed 4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "participant": "A",
+      "tool": "hurl",
+      "position": 2,
+      "phases": {
+        "setup": {
+          "port": 18134,
+          "attempts": [
+            {
+              "command": [
+                "hurl.exe",
+                "--test",
+                "--jobs",
+                "1",
+                "--file-root",
+                ".",
+                "--variable",
+                "base_url=http://127.0.0.1:18134",
+                "cases"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 5
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 4,
+                  "cases": 5
+                },
+                {
+                  "mode": "stale",
+                  "exit": 4,
+                  "cases": 5
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 49.4727394,
+          "observed_diagnostics": {
+            "stale": [
+              "23 | jsonpath \"$.inventory.safety_stock\" == 9",
+              "|   actual:   integer <4>",
+              "|   expected: integer <9>"
+            ],
+            "duplicate": [
+              "27 | jsonpath \"$.inventory.on_hand\" == 12",
+              "|   actual:   integer <24>",
+              "|   expected: integer <12>"
+            ]
+          }
+        },
+        "extend": {
+          "port": 18134,
+          "attempts": [
+            {
+              "command": [
+                "hurl.exe",
+                "--test",
+                "--jobs",
+                "1",
+                "--file-root",
+                ".",
+                "--variable",
+                "base_url=http://127.0.0.1:18134",
+                "cases"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 6
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 4,
+                  "cases": 6
+                },
+                {
+                  "mode": "stale",
+                  "exit": 4,
+                  "cases": 6
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 5.1214307,
+          "observed_diagnostics": {
+            "stale": [
+              "28 | jsonpath \"$.inventory.safety_stock\" == 7",
+              "|   actual:   integer <4>",
+              "|   expected: integer <7>"
+            ],
+            "duplicate": [
+              "32 | jsonpath \"$.inventory.on_hand\" == 12",
+              "|   actual:   integer <24>",
+              "|   expected: integer <12>"
+            ]
+          }
+        },
+        "replay": {
+          "port": 18134,
+          "attempts": [
+            {
+              "command": [
+                "hurl.exe",
+                "--test",
+                "--jobs",
+                "1",
+                "--file-root",
+                ".",
+                "--variable",
+                "base_url=http://127.0.0.1:18134",
+                "cases/reversed.hurl"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 1
+                },
+                {
+                  "mode": "stale",
+                  "exit": 4,
+                  "cases": 1
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 4.8808752,
+          "observed_diagnostics": {
+            "stale": [
+              "28 | jsonpath \"$.inventory.safety_stock\" == 7",
+              "|   actual:   integer <4>",
+              "|   expected: integer <7>"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "participant": "B",
+      "tool": "hurl",
+      "position": 1,
+      "phases": {
+        "setup": {
+          "port": 18132,
+          "attempts": [
+            {
+              "command": [
+                "hurl.exe",
+                "--test",
+                "--jobs",
+                "1",
+                "--no-proxy",
+                "127.0.0.1",
+                "--variables-file",
+                "expected.env",
+                "01-ordered.hurl",
+                "02-reversed.hurl",
+                "03-duplicate-receive.hurl",
+                "04-duplicate-policy4.hurl",
+                "05-duplicate-policy9.hurl"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 5
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 4,
+                  "cases": 5
+                },
+                {
+                  "mode": "stale",
+                  "exit": 4,
+                  "cases": 5
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 38.4406159,
+          "observed_diagnostics": {
+            "stale": [
+              "23 | jsonpath \"$.inventory.safety_stock\" == {{expected_safety}}",
+              "|   actual:   integer <4>",
+              "|   expected: integer <9>"
+            ],
+            "duplicate": [
+              "27 | jsonpath \"$.inventory.on_hand\" == 12",
+              "|   actual:   integer <24>",
+              "|   expected: integer <12>"
+            ]
+          }
+        },
+        "extend": {
+          "port": 18132,
+          "attempts": [
+            {
+              "command": [
+                "hurl.exe",
+                "--test",
+                "--jobs",
+                "1",
+                "--no-proxy",
+                "127.0.0.1",
+                "--variables-file",
+                "expected.env",
+                "01-ordered.hurl",
+                "02-reversed.hurl",
+                "03-duplicate-receive.hurl",
+                "04-duplicate-policy4.hurl",
+                "05-duplicate-policy9.hurl",
+                "06-duplicate-policy7.hurl"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 6
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 4,
+                  "cases": 6
+                },
+                {
+                  "mode": "stale",
+                  "exit": 4,
+                  "cases": 6
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 28.8281336,
+          "observed_diagnostics": {
+            "stale": [
+              "28 | jsonpath \"$.inventory.safety_stock\" == {{expected_safety}}",
+              "|   actual:   integer <4>",
+              "|   expected: integer <7>"
+            ],
+            "duplicate": [
+              "32 | jsonpath \"$.inventory.on_hand\" == 12",
+              "|   actual:   integer <24>",
+              "|   expected: integer <12>"
+            ]
+          }
+        },
+        "replay": {
+          "port": 18132,
+          "attempts": [
+            {
+              "command": [
+                "hurl.exe",
+                "--test",
+                "--no-proxy",
+                "127.0.0.1",
+                "--variables-file",
+                "expected.env",
+                "02-reversed.hurl"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 1
+                },
+                {
+                  "mode": "stale",
+                  "exit": 4,
+                  "cases": 1
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 10.8621902,
+          "observed_diagnostics": {
+            "stale": [
+              "28 | jsonpath \"$.inventory.safety_stock\" == {{expected_safety}}",
+              "|   actual:   integer <4>",
+              "|   expected: integer <7>"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "participant": "B",
+      "tool": "go",
+      "position": 2,
+      "phases": {
+        "setup": {
+          "port": 18135,
+          "attempts": [
+            {
+              "command": [
+                "go.exe",
+                "test",
+                "-count=1",
+                "-v",
+                "."
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 5
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 1,
+                  "cases": 5
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 5
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 32.0497623,
+          "observed_diagnostics": {
+            "stale": [
+              "inventory_test.go:57: inventory.safety_stock: got 4, want 9"
+            ],
+            "duplicate": [
+              "inventory_test.go:54: inventory.on_hand: got 24, want 12"
+            ]
+          }
+        },
+        "extend": {
+          "port": 18135,
+          "attempts": [
+            {
+              "command": [
+                "go.exe",
+                "test",
+                "-count=1",
+                "-v",
+                "."
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 6
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 1,
+                  "cases": 6
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 6
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 12.0840108,
+          "observed_diagnostics": {
+            "stale": [
+              "inventory_test.go:57: inventory.safety_stock: got 4, want 7"
+            ],
+            "duplicate": [
+              "inventory_test.go:54: inventory.on_hand: got 24, want 12"
+            ]
+          }
+        },
+        "replay": {
+          "port": 18135,
+          "attempts": [
+            {
+              "command": [
+                "go.exe",
+                "test",
+                "-count=1",
+                "-v",
+                "-run",
+                "^TestInventory$/^reversed$",
+                "."
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 1
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 1
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 13.6333882,
+          "observed_diagnostics": {
+            "stale": [
+              "inventory_test.go:57: inventory.safety_stock: got 4, want 7"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "participant": "C",
+      "tool": "go",
+      "position": 1,
+      "phases": {
+        "setup": {
+          "port": 18133,
+          "attempts": [
+            {
+              "command": [
+                "go.exe",
+                "test",
+                "-count=1",
+                "-v"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 5
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 1,
+                  "cases": 5
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 5
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 26.9822449,
+          "observed_diagnostics": {
+            "stale": [
+              "inventory_test.go:76: inventory.safety_stock: got 4, want 9"
+            ],
+            "duplicate": [
+              "inventory_test.go:73: inventory.on_hand: got 24, want 12"
+            ]
+          }
+        },
+        "extend": {
+          "port": 18133,
+          "attempts": [
+            {
+              "command": [
+                "go.exe",
+                "test",
+                "-count=1",
+                "-v"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 6
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 1,
+                  "cases": 6
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 6
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 14.004821,
+          "observed_diagnostics": {
+            "stale": [
+              "inventory_test.go:76: inventory.safety_stock: got 4, want 7"
+            ],
+            "duplicate": [
+              "inventory_test.go:73: inventory.on_hand: got 24, want 12"
+            ]
+          }
+        },
+        "replay": {
+          "port": 18133,
+          "attempts": [
+            {
+              "command": [
+                "go.exe",
+                "test",
+                "-count=1",
+                "-v",
+                "-run",
+                "^TestInventory$/^reversed$"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 1
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 1
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 10.1900712,
+          "observed_diagnostics": {
+            "stale": [
+              "inventory_test.go:76: inventory.safety_stock: got 4, want 7"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "participant": "C",
+      "tool": "invar",
+      "position": 2,
+      "phases": {
+        "setup": {
+          "port": 18136,
+          "attempts": [
+            {
+              "command": [
+                "invar-windows-amd64.exe",
+                "run",
+                "scenario.yaml"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 5
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 1,
+                  "cases": 5
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 5
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 17.7808232,
+          "observed_diagnostics": {
+            "stale": [
+              "safety_stock (inventory.safety_stock): expected = 9, observed 4"
+            ],
+            "duplicate": [
+              "on_hand (inventory.on_hand): expected = 12, observed 24"
+            ]
+          }
+        },
+        "extend": {
+          "port": 18136,
+          "attempts": [
+            {
+              "command": [
+                "invar-windows-amd64.exe",
+                "run",
+                "scenario.yaml"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 6
+                },
+                {
+                  "mode": "duplicate",
+                  "exit": 1,
+                  "cases": 6
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 6
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 9.1204302,
+          "observed_diagnostics": {
+            "stale": [
+              "safety_stock (inventory.safety_stock): expected = 7, observed 4"
+            ],
+            "duplicate": [
+              "on_hand (inventory.on_hand): expected = 12, observed 24"
+            ]
+          }
+        },
+        "replay": {
+          "port": 18136,
+          "attempts": [
+            {
+              "command": [
+                "invar-windows-amd64.exe",
+                "replay",
+                ".invar/failure-41837447.json",
+                "--scenario",
+                "scenario.yaml"
+              ],
+              "checks": [
+                {
+                  "mode": "corrected",
+                  "exit": 0,
+                  "cases": 1
+                },
+                {
+                  "mode": "stale",
+                  "exit": 1,
+                  "cases": 1
+                }
+              ]
+            }
+          ],
+          "elapsed_seconds": 6.0150817,
+          "observed_diagnostics": {
+            "stale": [
+              "safety_stock (inventory.safety_stock): expected = 7, observed 4"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
