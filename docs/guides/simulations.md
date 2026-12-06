@@ -22,3 +22,5 @@ The [checkout history](../../tests/simulation/testdata/checkout.yaml) has three 
 | Replay after a fix | The same saved reversal passes on a corrected receiver on a fresh port. A JUnit report from the original artifact retains the original named failure. |
 
 The three execution-error cases must produce no business failure artifacts. These synthetic tests cover Phase 01 scheduling and reporting. They exercise sequential delivery and synchronous state observation.
+
+The same checkout simulator also drives an opt-in comparison of Invar, Hurl and a plain Go test. [Comparison and reproduction commands](../research/checkout-comparison.md)

@@ -1,0 +1,25 @@
+version: 1
+name: checkout_comparison
+target: http://127.0.0.1:8080
+webhook: /webhook
+reset: /reset
+observe: /state
+events:
+  - id: placed
+    fixture: fixtures/placed.json
+  - id: paid
+    fixture: fixtures/paid.json
+  - id: shipped
+    fixture: fixtures/shipped.json
+  - id: delivered
+    fixture: fixtures/delivered.json
+faults: [duplicate, reorder]
+assertions:
+  - name: latest_revision
+    field: order.revision
+    op: eq
+    value: 40
+  - name: one_payment
+    field: order.payments
+    op: eq
+    value: 1

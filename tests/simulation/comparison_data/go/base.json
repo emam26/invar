@@ -1,0 +1,9 @@
+{
+  "events": [
+    "placed",
+    "paid",
+    "shipped"
+  ],
+  "revision": 30,
+  "payments": 1
+}
