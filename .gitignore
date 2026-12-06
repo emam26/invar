@@ -1,0 +1,7 @@
+/dist/
+/invar.exe
+/invar
+.invar/
+__pycache__/
+node_modules/
+.venv/

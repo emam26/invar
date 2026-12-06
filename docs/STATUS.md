@@ -1,0 +1,30 @@
+# Invar project status
+
+Updated 6 December 2026. Phase 00 cleared the research gate for a narrow proof of concept. Phase 01 demonstrated the local HTTP detection and replay workflow. Invar is a development build.
+
+## Evidence and implementation
+
+| Gate | Result |
+| --- | --- |
+| Phase 00 research | Verified provider guarantees and the provenance of five issue reports. Compared documented capabilities and setup of direct and adjacent tools. Developer effort remains a hypothesis. [Problem validation](research/problem-validation.md) · [Competitive analysis](research/competitive-analysis.md) |
+| Ordered control | The defective and corrected synthetic services passed the same ordered case. |
+| Fault detection | Reversal produced revision 1 with expected 2. A repeated request produced two fulfillments with expected one. All webhook requests returned HTTP 200. |
+| Corrected control | The corrected service passed all four cases, including both triggering schedules. |
+| Replay | Both demo artifacts reproduced the named assertion. Integration tests verified generic replay against the corrected app and rejection of edited schedules or changed fixture bytes before HTTP requests. |
+| Execution and safety | Tests covered refused reset, redirected requests, proxy isolation, request timeouts, cancellation, invalid state, exact integer comparisons, traffic-free dry-run, and stopped fault generation after a failed control. |
+| Developer workflow | Noninteractive and guided init, strict validation, read-only doctor, dry-run, replay commands, JSON and JUnit. FastAPI and Express each passed four schedules in a Windows smoke test. |
+| Platforms | Functional CLI runs on Windows amd64 and Linux amd64 under WSL2. Built Windows, Linux and macOS binaries for amd64 and arm64 with CGO disabled and SHA-256 checksums. Native macOS and arm64 runtime checks remain pending. |
+
+## Verification and review
+
+- Windows with Go 1.26.11 passed `go test -count=1 ./...`, `go vet ./...`, formatting inspection and module checksum verification. A short config fuzz run executed 110,634 inputs across four workers without a reported failure. The run was a smoke check with a four-second fuzzing budget.
+- Ubuntu under WSL2 with Go 1.26.11 passed `go test -race -count=1 ./...`, `go vet ./...`, module checksum verification and the built Linux demo. This validates Linux amd64 in that environment.
+- Independent reviewers contributed research, design review and HTTP integration tests. Code review identified YAML float coercion and unsafe example replay quoting. Regression coverage rejects fractional assertion values. Replay output now quotes paths and artifacts cannot supply the path rendered as a command.
+- One independent Windows walkthrough measured 195 ms for placing and checking the already available executable, 216 ms for the bundled demo, and 1.035 s for the scripted workflow using a prepared local integration. These single-run measurements exclude download, human input and learning time, and development tool installation. [Onboarding check](research/onboarding-check.md)
+- The repository CI workflow is configured for Windows, Linux and macOS. No hosted CI run has taken place.
+
+## Open validation
+
+Historical reports are research inputs. Phase 01 experiments used only disposable synthetic services. No historical bug reproduction, matched competitor trial or adoption survey has been executed. Phase 01 assumes synchronous processing, a correct reset implementation and an exclusive app instance. It observes terminal integer state and reports values selected by assertions.
+
+Before adding fault types, run the generic Hurl and native-test comparison under matched fixtures, observations and controls. Collect time to set up and reproduce, authored material, mistakes and corrected-case outcomes. Use the stop rule in the competitive analysis to decide whether to extend Invar or use an existing tool. Keep provider support, seeded concurrency and delay, asynchronous observation, reduction and public distribution behind their roadmap gates.
