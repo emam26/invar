@@ -21,6 +21,7 @@ Updated 6 December 2026. Phase 00 cleared the research gate for a narrow proof o
 - Ubuntu under WSL2 with Go 1.26.11 passed `go test -race -count=1 ./...`, `go vet ./...`, module checksum verification and the built Linux demo. This validates Linux amd64 in that environment.
 - Independent reviewers contributed research, design review and HTTP integration tests. Code review identified YAML float coercion and unsafe example replay quoting. Regression coverage rejects fractional assertion values. Replay output now quotes paths and artifacts cannot supply the path rendered as a command.
 - One independent Windows walkthrough measured 195 ms for placing and checking the already available executable, 216 ms for the bundled demo, and 1.035 s for the scripted workflow using a prepared local integration. These single-run measurements exclude download, human input and learning time, and development tool installation. [Onboarding check](research/onboarding-check.md)
+- A follow-up PowerShell 5.1 check launched the executable by its full path from outside the checkout. Development build `0.1.0-dev.1` printed usable absolute executable paths and reproduced both failures with the printed commands. The earlier demo artifact also replayed successfully.
 - The repository CI workflow is configured for Windows, Linux and macOS. No hosted CI run has taken place.
 
 ## Open validation

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
 	"runtime"
 	"strings"
 
@@ -83,7 +84,7 @@ func printResults(w io.Writer, format, name, scenario string, results []engine.R
 			fmt.Fprintln(&out, "    "+failureText(failure))
 		}
 		if result.Artifact != "" {
-			fmt.Fprintf(&out, "    Artifact: %s\n    Replay: invar replay %s", result.Artifact, shellArg(result.Artifact))
+			fmt.Fprintf(&out, "    Artifact: %s\n    Replay: %s replay %s", result.Artifact, replayExecutable(), shellArg(result.Artifact))
 			if scenario != "" {
 				fmt.Fprintf(&out, " --scenario %s", shellArg(scenario))
 			}
@@ -100,6 +101,17 @@ func printResults(w io.Writer, format, name, scenario string, results []engine.R
 		return r
 	}, out.String()))
 	return err
+}
+
+func replayExecutable() string {
+	executable, err := os.Executable()
+	if err != nil {
+		return "invar"
+	}
+	if runtime.GOOS == "windows" {
+		return "& " + shellArg(executable)
+	}
+	return shellArg(executable)
 }
 
 func shellArg(value string) string {

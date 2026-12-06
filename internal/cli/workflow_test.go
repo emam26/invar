@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -22,6 +23,17 @@ func TestDemoReplay(t *testing.T) {
 	out := executeTest(t, 0, "demo", "--artifact-dir", dir)
 	if strings.Count(out, "  FAIL ") != 2 || strings.Count(out, "  PASS ") != 6 {
 		t.Fatalf("unexpected demo outcomes:\n%s", out)
+	}
+	executable, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	prefix := "Replay: "
+	if runtime.GOOS == "windows" {
+		prefix += "& "
+	}
+	if strings.Count(out, prefix+shellArg(executable)+" replay ") != 2 {
+		t.Fatalf("expected copy-paste replay commands with the executable path:\n%s", out)
 	}
 	paths, err := filepath.Glob(filepath.Join(dir, "failure-*.json"))
 	if err != nil || len(paths) != 2 {

@@ -26,7 +26,7 @@ go build -trimpath -o invar.exe ./cmd/invar
 
 For a binary on PATH, run `invar version` and `invar demo`. To upgrade, replace the existing executable with a newly built or checksummed binary, then run `invar version` from a new terminal and confirm it resolves to the intended copy.
 
-The demo starts and stops two bundled targets on ephemeral local ports. Ordered delivery passes in both versions. In the defective app, two schedules return HTTP 200 for every delivery while violating a business rule. The same schedules pass in the corrected app. Copy a printed replay command to rerun the failure in a new demo instance. The demo exits successfully when both expected failures and all controls are observed. It retains artifacts in `.invar/`.
+The demo starts and stops two bundled targets on ephemeral local ports. Ordered delivery passes in both versions. In the defective app, two schedules return HTTP 200 for every delivery while violating a business rule. The same schedules pass in the corrected app. When running a built executable, copy a printed replay command into the same shell to rerun the failure in a new demo instance. The command includes the executable path. The demo exits successfully when both expected failures and all controls are observed. It retains artifacts in `.invar/` in your current directory.
 
 ## Test a local application
 
