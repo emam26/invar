@@ -131,6 +131,7 @@ func demoCommand() *cobra.Command {
 				}
 			}
 			fmt.Fprintln(cmd.OutOrStdout(), "Ordered delivery passed in both versions. The corrected app kept one fulfillment and the latest revision under every tested schedule.")
+			fmt.Fprintln(cmd.OutOrStdout(), "Add --corrected to a replay command to check that saved schedule against the corrected app.")
 			return nil
 		},
 	}
@@ -157,6 +158,7 @@ func demoSuite(ctx context.Context, corrected bool, dir string) (results []engin
 
 func replayCommand() *cobra.Command {
 	var scenario, format string
+	var corrected bool
 	cmd := &cobra.Command{
 		Use: "replay ARTIFACT", Short: "Rerun the saved sequence against a fresh local test state",
 		Args: cobra.ExactArgs(1),
@@ -165,12 +167,15 @@ func replayCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			if corrected && (record.Profile != artifact.Demo || scenario != "") {
+				return errors.New("--corrected requires a bundled demo artifact and cannot be used with --scenario")
+			}
 			var cfg *config.Config
 			if scenario != "" {
 				cfg, err = config.Load(scenario)
 			} else if record.Profile == artifact.Demo {
 				var closeTarget func() error
-				cfg, closeTarget, err = demotarget.Start(false)
+				cfg, closeTarget, err = demotarget.Start(corrected)
 				if err == nil {
 					defer func() {
 						if closeErr := closeTarget(); closeErr != nil {
@@ -208,7 +213,11 @@ func replayCommand() *cobra.Command {
 					fmt.Fprintln(cmd.OutOrStdout(), message)
 				}
 			}
-			if err := printResults(cmd.OutOrStdout(), format, cfg.Name, scenario, []engine.Result{result}); err != nil {
+			name := cfg.Name
+			if corrected && format == "text" {
+				name = "Corrected fulfillment service"
+			}
+			if err := printResults(cmd.OutOrStdout(), format, name, scenario, []engine.Result{result}); err != nil {
 				return err
 			}
 			if result.Error != "" {
@@ -221,6 +230,7 @@ func replayCommand() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&scenario, "scenario", "", "Scenario and fixtures (required for non-demo artifacts)")
+	cmd.Flags().BoolVar(&corrected, "corrected", false, "Replay a bundled demo artifact against the corrected service")
 	cmd.Flags().StringVar(&format, "format", "", "Report format: text, json, or junit")
 	return cmd
 }

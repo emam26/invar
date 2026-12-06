@@ -1,0 +1,23 @@
+version: 1
+name: checkout_simulation
+target: http://127.0.0.1:8080
+webhook: /webhook
+reset: /reset
+observe: /state
+events:
+  - id: placed
+    payload: '{"id":"placed","revision":10}'
+  - id: paid
+    payload: '{"id":"paid","revision":20}'
+  - id: shipped
+    payload: '{"id":"shipped","revision":30}'
+faults: [duplicate, reorder]
+assertions:
+  - name: latest_revision
+    field: order.revision
+    op: eq
+    value: 30
+  - name: one_payment
+    field: order.payments
+    op: eq
+    value: 1

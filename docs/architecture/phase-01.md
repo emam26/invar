@@ -17,7 +17,7 @@ flowchart LR
 | Isolation | Explicit reset POST before every case with 2xx required. Synchronous processing contract. Use one fresh or exclusive disposable instance. Probe after serial delivery. |
 | Outcome | Exit 0 for success, 1 for business assertions with valid state, 2 for input or execution errors. Errors stop the suite. A failed baseline stops attribution to a fault. |
 | Bounds | Up to 32 events, 34 cases and 33 deliveries per case. Webhook starts spaced by at least 10 ms. Total run deadline 60 s. Per-request 1 ms–10 s. State and individual fixture bodies capped at 256 KiB. |
-| Replay | Artifact v1 records generator v1, exact IDs and order, delivery HTTP statuses, observed integer comparisons and semantic digest. Replay matches a generated case and validates the current fixture bytes. Demo profile recreates its target. Generic profile requires an explicit YAML. |
+| Replay | Artifact v1 records generator v1, exact IDs and order, delivery HTTP statuses, observed integer comparisons and semantic digest. Replay matches a generated case and validates the current fixture bytes. The demo profile recreates the original target. With `--corrected`, replay checks the same schedule and assertions against the corrected demo app. The generic profile requires an explicit YAML. |
 | Privacy | Fixture and probe bodies remain in memory. Assertion fields, values, fixture IDs and their contract digest are reportable. Use synthetic names and numbers. Share referenced fixtures only after review. |
 | Trust | HTTP loopback port only, static mapping of localhost, no creds, queries, redirects or proxies, and no filesystem paths pulled from an artifact. Relative fixture reads are confined by a Go filesystem root. |
 

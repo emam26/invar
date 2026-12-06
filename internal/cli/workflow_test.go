@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -46,6 +47,18 @@ func TestDemoReplay(t *testing.T) {
 			len(report.Cases[0].Failures) != 1 {
 			t.Fatalf("expected one replayed failure: %v, output %s", err, out)
 		}
+		original := report.Cases[0]
+		corrected := executeTest(t, 0, "replay", path, "--format", "json", "--corrected")
+		report.Cases = nil
+		if err := json.Unmarshal([]byte(corrected), &report); err != nil || len(report.Cases) != 1 {
+			t.Fatalf("expected one corrected replay result: %v, output %s", err, corrected)
+		}
+		pass := report.Cases[0]
+		if pass.Case.ID != original.Case.ID || !slices.Equal(pass.Case.Deliveries, original.Case.Deliveries) ||
+			!slices.Equal(pass.Statuses, original.Statuses) || len(pass.Failures) != 0 || pass.Error != "" {
+			t.Fatalf("the same requests must pass on the corrected app: got %+v, original %+v", pass, original)
+		}
+		expectCorrectedReplayRejected(t, path, "--scenario", filepath.Join(dir, "unused.yaml"))
 		junit := executeTest(t, 0, "report", path, "--format", "junit")
 		if !strings.Contains(junit, `failures="1"`) {
 			t.Fatalf("expected a JUnit failure, got %s", junit)
@@ -83,6 +96,7 @@ func TestLocalRunReplayAndProbe(t *testing.T) {
 		t.Fatalf("expected two artifacts, got %v, %v", paths, err)
 	}
 	executeTest(t, 1, "replay", paths[0], "--scenario", scenario)
+	expectCorrectedReplayRejected(t, paths[0])
 
 	var correctedPosts atomic.Int32
 	correctedHandler := demotarget.Handler(true)
@@ -142,6 +156,16 @@ func writeScenarioForTest(t *testing.T, path, target, template string) {
 	data := strings.Replace(template, "http://127.0.0.1:8080", target, 1)
 	if err := os.WriteFile(path, []byte(data), 0600); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func expectCorrectedReplayRejected(t *testing.T, artifactPath string, extraArgs ...string) {
+	t.Helper()
+	var out, stderr bytes.Buffer
+	args := append([]string{"replay", artifactPath, "--corrected"}, extraArgs...)
+	code := Execute(context.Background(), "test", args, strings.NewReader(""), &out, &stderr)
+	if code != 2 || out.Len() != 0 || !strings.Contains(stderr.String(), "--corrected requires a bundled demo artifact") {
+		t.Fatalf("%v: expected corrected-mode error, got exit %d\n%s\n%s", args, code, &out, &stderr)
 	}
 }
 

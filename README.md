@@ -28,6 +28,8 @@ For a binary on PATH, run `invar version` and `invar demo`. To upgrade, replace 
 
 The demo starts and stops two bundled targets on ephemeral local ports. Ordered delivery passes in both versions. In the defective app, two schedules return HTTP 200 for every delivery while violating a business rule. The same schedules pass in the corrected app. When running a built executable, copy a printed replay command into the same shell to rerun the failure in a new demo instance. The command includes the executable path. The demo exits successfully when both expected failures and all controls are observed. It retains artifacts in `.invar/` in your current directory.
 
+Append `--corrected` to a printed replay command to run that exact sequence against the corrected demo app. A passing replay exits 0. Use the printed command as-is to reproduce the original failure with exit 1. For your own application, start the fixed version and use `replay --scenario` with the original scenario contract.
+
 ## Test a local application
 
 The examples below use a binary on PATH. For a binary in the checkout, substitute `./invar` on Linux or macOS or `.\invar.exe` in PowerShell.
@@ -95,3 +97,7 @@ Start a fresh test instance, wait for its probe, then run `invar run local.yaml 
 - Reports include event labels and selected assertion values. Raw request and state bodies are excluded. Use synthetic or sanitized data and keep test probes off production.
 
 Phase 01 supports generic loopback HTTP, synchronous handlers and sequential delivery. Stripe signing, concurrency, asynchronous polling and failure minimization are planned. See [project scope and evidence](PROJECT.md) and [contribution guidelines](CONTRIBUTING.md).
+
+## Test Invar itself
+
+From the repository root, run `go test ./tests/simulation -v` with Go 1.26 or newer. The suite builds Invar and tests it against an independent local checkout service. [Simulation scenarios and expected results](docs/guides/simulations.md)
